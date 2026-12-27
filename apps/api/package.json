@@ -29,7 +29,7 @@
     "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^26.6.12",
     "@types/web-push": "^3.6.4",
-    "autocannon": "^8.0.0",
+    "autocannon": "^9.0.0",
     "mongodb-memory-server": "^12.1.0",
     "tsx": "^4.23.16",
     "typescript": "^5.9.3"
