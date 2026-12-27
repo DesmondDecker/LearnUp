@@ -1,0 +1,21 @@
+{
+  "name": "learnup",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm -w apps/api run dev",
+    "check": "npm -w apps/api run check",
+    "test": "npm -w apps/api test",
+    "local": "npm -w apps/api run local",
+    "web": "npm -w apps/web run dev",
+    "android": "npm -w apps/web run android",
+    "android:open": "npm -w apps/web run android:open",
+    "format": "prettier --write .",
+    "test:ui": "npm -w apps/web run build && node apps/web/e2e/journeys.mjs"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  }
+}

@@ -1,0 +1,261 @@
+@import "tailwindcss";
+@theme {
+  --color-navy: #14233d;
+  --color-green: #20a66a;
+  --color-soft: #f5f7fa;
+  --color-amber: #f2b544;
+  --color-ink: #202938;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--color-soft);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1 {
+    font-size: 1.75rem;
+    line-height: 1.15;
+    font-weight: 750;
+    letter-spacing: -0.025em;
+    color: var(--color-navy);
+  }
+  main h2 {
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    color: var(--color-navy);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-amber);
+    outline-offset: 2px;
+  }
+  progress {
+    height: 8px;
+    accent-color: var(--color-green);
+  }
+}
+@layer components {
+  .input {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 4px;
+    border: 1px solid #d5dbe5;
+    border-radius: 12px;
+    background: #fff;
+    padding: 0 14px;
+    font-size: 1rem;
+  }
+  textarea.input {
+    padding-block: 10px;
+    min-height: 96px;
+  }
+  .input:focus {
+    border-color: var(--color-green);
+    box-shadow: 0 0 0 3px #20a66a26;
+    outline: none;
+  }
+  input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--color-green);
+  }
+  input[type="file"] {
+    margin-top: 6px;
+    font-size: 0.875rem;
+  }
+  input[type="file"]::file-selector-button {
+    min-height: 40px;
+    margin-right: 12px;
+    border: 0;
+    border-radius: 10px;
+    background: #e8edf4;
+    padding: 0 14px;
+    font-weight: 600;
+    color: var(--color-navy);
+  }
+  .btn {
+    min-height: 48px;
+    border-radius: 12px;
+    background: var(--color-green);
+    color: var(--color-navy);
+    font-weight: 700;
+    padding: 0 20px;
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn:disabled {
+    opacity: 0.55;
+  }
+  .card {
+    background: #fff;
+    border: 1px solid #e3e8ef;
+    border-radius: 18px;
+    padding: 18px;
+  }
+  a.card:hover {
+    border-color: var(--color-green);
+  }
+  details.card > summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    list-style: none;
+    font-weight: 650;
+    color: var(--color-navy);
+  }
+  details.card > summary::after {
+    content: "+";
+    font-size: 1.25rem;
+    line-height: 1;
+    color: var(--color-green);
+  }
+  details.card[open] > summary {
+    margin-bottom: 14px;
+  }
+  details.card[open] > summary::after {
+    content: "−";
+  }
+  .hero {
+    background: var(--color-navy);
+    color: #fff;
+    border-radius: 24px;
+    padding: 24px 20px;
+  }
+  .hero h1 {
+    color: #fff;
+    font-size: 2.1rem;
+  }
+  .monogram {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: #e3f4ec;
+    color: #0f6b43;
+    font-weight: 750;
+    font-size: 1.2rem;
+  }
+}
+
+/* Outside the layers so these win over Tailwind's underline utility. */
+/* secondary actions read as tappable pills, not stray underlined words */
+main button.underline,
+main a.underline {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  margin: 4px 6px 0 0;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #eaf0f7;
+  color: var(--color-navy);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+/* a child's actions line up as full-width rows */
+main .card > div > button.underline {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 48px;
+  margin: 0;
+  border-top: 1px solid #e9edf3;
+  border-radius: 0;
+  background: none;
+  padding: 0 2px;
+}
+main .card > div > button.underline::after {
+  content: "›";
+  font-size: 1.3rem;
+  color: var(--color-green);
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 92px;
+  padding: 10px 6px;
+  border: 1px solid #e3e8ef;
+  border-radius: 18px;
+  background: #fff;
+  color: var(--color-navy);
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+.tile svg {
+  color: #0f7a4b;
+}
+.tile:hover {
+  border-color: var(--color-green);
+}
+.toast {
+  border-radius: 12px;
+  background: #e3f4ec;
+  padding: 10px 14px;
+  font-weight: 650;
+  color: #0f6b43;
+}
+@media print {
+  nav,
+  button {
+    display: none !important;
+  }
+}
+/* calmer, deeper surfaces */
+body {
+  background: radial-gradient(120% 40% at 50% 0, #e6f4ee 0, var(--color-soft) 60%) fixed var(--color-soft);
+}
+.hero {
+  background: radial-gradient(90% 120% at 100% 0, #1f6a55 0, transparent 60%), var(--color-navy);
+}
+.card,
+.tile {
+  box-shadow:
+    0 1px 2px #14233d0a,
+    0 8px 24px -18px #14233d40;
+}
+nav[aria-label="Main"] {
+  background: #ffffffe8;
+  backdrop-filter: blur(12px);
+}
+[role="tabpanel"] {
+  animation: rise 0.18s ease-out;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+  }
+}
+progress {
+  appearance: none;
+  height: 8px;
+  border: 0;
+  border-radius: 99px;
+  overflow: hidden;
+  background: #e3e8ef;
+}
+progress::-webkit-progress-bar {
+  background: #e3e8ef;
+}
+progress::-webkit-progress-value {
+  background: var(--color-green);
+}
+progress::-moz-progress-bar {
+  background: var(--color-green);
+}

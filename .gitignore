@@ -1,0 +1,4 @@
+node_modules
+.env
+dist
+apps/web/e2e/output
